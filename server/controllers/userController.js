@@ -114,7 +114,38 @@ const loginUser = async (req, res) => {
     }
 }
 
+const getUserCredits = async (req, res) => {
+    try {
+        const user = await userModel.findById(req.userId).select(
+            'name email creditBalance'
+        )
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            })
+        }
+
+        return res.json({
+            success: true,
+            user: {
+                name: user.name,
+                email: user.email,
+                creditBalance: user.creditBalance
+            }
+        })
+    } catch (error) {
+        console.error('getUserCredits error:', error)
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to load user credits'
+        })
+    }
+}
+
 export {
     registerUser,
-    loginUser
+    loginUser,
+    getUserCredits
 }
