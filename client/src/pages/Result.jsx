@@ -1,20 +1,55 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import axios from 'axios'
+import { toast } from 'react-toastify'
+import { AppContext } from '../context/AppContext'
 
 const Result = () => {
     const [image, setImage] = useState('')
     const [isImageLoaded, setIsImageLoaded] = useState(false)
     const [loading, setLoading] = useState(false)
     const [input, setInput] = useState('')
+    const {
+        backendUrl,
+        token,
+        setCredit,
+        setShowLogin
+    } = useContext(AppContext)
 
     const onSubmitHandler = async (e) => {
         e.preventDefault()
         if (!input.trim()) return
+
+        if (!token) {
+            setShowLogin(true)
+            toast.error('Please login to generate an image')
+            return
+        }
+
         setLoading(true)
-        // Backend image generation API will be connected later
-        setTimeout(() => {
+
+        try {
+            const { data } = await axios.post(
+                `${backendUrl}/api/image/generate`,
+                { prompt: input.trim() },
+                { headers: { token } }
+            )
+
+            if (!data.success) {
+                toast.error(data.message || 'Unable to generate image')
+                return
+            }
+
+            setImage(data.resultImage)
             setIsImageLoaded(true)
+            setCredit(data.creditBalance)
+        } catch (error) {
+            toast.error(
+                error.response?.data?.message ||
+                'Unable to connect to the server'
+            )
+        } finally {
             setLoading(false)
-        }, 1000)
+        }
     }
 
     return (
@@ -50,9 +85,10 @@ const Result = () => {
                     />
                     <button
                         type='submit'
+                        disabled={loading}
                         className='bg-zinc-900 px-10 sm:px-16 py-3 rounded-full cursor-pointer'
                     >
-                        Generate
+                        {loading ? 'Generating...' : 'Generate'}
                     </button>
                 </div>
             )}
