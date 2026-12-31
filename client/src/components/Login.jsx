@@ -1,4 +1,6 @@
 import { useContext, useEffect, useState } from 'react'
+import axios from 'axios'
+import { toast } from 'react-toastify'
 import { AppContext } from '../context/AppContext'
 
 const Login = () => {
@@ -6,14 +8,48 @@ const Login = () => {
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [loading, setLoading] = useState(false)
 
-    const { setShowLogin, setUser } = useContext(AppContext)
+    const {
+        setShowLogin,
+        setUser,
+        setToken,
+        setCredit,
+        backendUrl
+    } = useContext(AppContext)
 
     const onSubmitHandler = async (e) => {
         e.preventDefault()
-        // Backend auth API (/api/user/login or /api/user/register) will be wired next
-        setUser({ name: name || email.split('@')[0] || 'User', email })
-        setShowLogin(false)
+        setLoading(true)
+
+        try {
+            const endpoint = state === 'Login' ? 'login' : 'register'
+            const body = state === 'Login'
+                ? { email, password }
+                : { name, email, password }
+            const { data } = await axios.post(
+                `${backendUrl}/api/user/${endpoint}`,
+                body
+            )
+
+            if (!data.success) {
+                toast.error(data.message || 'Unable to authenticate')
+                return
+            }
+
+            localStorage.setItem('token', data.token)
+            setToken(data.token)
+            setUser(data.user)
+            setCredit(data.user.creditBalance)
+            setShowLogin(false)
+        } catch (error) {
+            toast.error(
+                error.response?.data?.message ||
+                'Unable to connect to the server'
+            )
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => {
@@ -75,9 +111,14 @@ const Login = () => {
 
                 <button
                     type='submit'
+                    disabled={loading}
                     className='bg-blue-600 w-full text-white py-2 rounded-full cursor-pointer'
                 >
-                    {state === 'Login' ? 'login' : 'create account'}
+                    {loading
+                        ? 'Please wait...'
+                        : state === 'Login'
+                            ? 'login'
+                            : 'create account'}
                 </button>
 
                 {state === 'Login' ? (
