@@ -12,15 +12,6 @@ const generateImage = async (req, res) => {
         })
     }
 
-    const apiKey = process.env.CLIPDROP_API
-
-    if (!apiKey || apiKey === 'optional_for_now') {
-        return res.status(503).json({
-            success: false,
-            message: 'Clipdrop API key is not configured'
-        })
-    }
-
     const reservedUser = await userModel.findOneAndUpdate(
         {
             _id: req.userId,
@@ -38,22 +29,52 @@ const generateImage = async (req, res) => {
     }
 
     try {
-        const formData = new FormData()
-        formData.append('prompt', prompt)
+        let response
+        let mimeType = 'image/jpeg'
 
-        const response = await axios.post(
-            'https://clipdrop-api.co/text-to-image/v1',
-            formData,
-            {
-                headers: {
-                    ...formData.getHeaders(),
-                    'x-api-key': apiKey
-                },
-                responseType: 'arraybuffer'
+        if (process.env.IMAGE_PROVIDER === 'clipdrop') {
+            const apiKey = process.env.CLIPDROP_API
+
+            if (!apiKey || apiKey === 'optional_for_now') {
+                throw new Error('Clipdrop API key is not configured')
             }
-        )
 
-        const resultImage = `data:image/png;base64,${Buffer.from(response.data).toString('base64')}`
+            const formData = new FormData()
+            formData.append('prompt', prompt)
+            response = await axios.post(
+                'https://clipdrop-api.co/text-to-image/v1',
+                formData,
+                {
+                    headers: {
+                        ...formData.getHeaders(),
+                        'x-api-key': apiKey
+                    },
+                    responseType: 'arraybuffer'
+                }
+            )
+            mimeType = 'image/png'
+        } else {
+            const seed = Date.now()
+            const promptUrl = encodeURIComponent(prompt)
+            const pollinationsKey = process.env.POLLINATIONS_API_KEY
+            const pollinationsUrl = pollinationsKey
+                ? 'https://gen.pollinations.ai/image'
+                : 'https://image.pollinations.ai/prompt'
+            const pollinationsHeaders = pollinationsKey
+                ? { Authorization: `Bearer ${pollinationsKey}` }
+                : {}
+
+            response = await axios.get(
+                `${pollinationsUrl}/${promptUrl}?width=768&height=768&nologo=true&seed=${seed}&model=sana`,
+                {
+                    responseType: 'arraybuffer',
+                    timeout: 120000,
+                    headers: pollinationsHeaders
+                }
+            )
+        }
+
+        const resultImage = `data:${mimeType};base64,${Buffer.from(response.data).toString('base64')}`
 
         return res.json({
             success: true,
