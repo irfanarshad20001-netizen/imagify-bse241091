@@ -11,19 +11,12 @@ const Result = () => {
     const {
         backendUrl,
         token,
-        setCredit,
-        setShowLogin
+        setCredit
     } = useContext(AppContext)
 
     const onSubmitHandler = async (e) => {
         e.preventDefault()
         if (!input.trim()) return
-
-        if (!token) {
-            setShowLogin(true)
-            toast.error('Please login to generate an image')
-            return
-        }
 
         setLoading(true)
 
@@ -31,7 +24,7 @@ const Result = () => {
             const { data } = await axios.post(
                 `${backendUrl}/api/image/generate`,
                 { prompt: input.trim() },
-                { headers: { token } }
+                { headers: token ? { token } : {} }
             )
 
             if (!data.success) {
@@ -41,7 +34,9 @@ const Result = () => {
 
             setImage(data.resultImage)
             setIsImageLoaded(true)
-            setCredit(data.creditBalance)
+            if (data.creditBalance !== null) {
+                setCredit(data.creditBalance)
+            }
         } catch (error) {
             toast.error(
                 error.response?.data?.message ||

@@ -12,20 +12,24 @@ const generateImage = async (req, res) => {
         })
     }
 
-    const reservedUser = await userModel.findOneAndUpdate(
-        {
-            _id: req.userId,
-            creditBalance: { $gt: 0 }
-        },
-        { $inc: { creditBalance: -1 } },
-        { new: true }
-    )
+    let reservedUser = null
 
-    if (!reservedUser) {
-        return res.status(403).json({
-            success: false,
-            message: 'No credits remaining'
-        })
+    if (req.userId) {
+        reservedUser = await userModel.findOneAndUpdate(
+            {
+                _id: req.userId,
+                creditBalance: { $gt: 0 }
+            },
+            { $inc: { creditBalance: -1 } },
+            { new: true }
+        )
+
+        if (!reservedUser) {
+            return res.status(403).json({
+                success: false,
+                message: 'No credits remaining'
+            })
+        }
     }
 
     try {
@@ -80,13 +84,15 @@ const generateImage = async (req, res) => {
         return res.json({
             success: true,
             resultImage,
-            creditBalance: reservedUser.creditBalance
+            creditBalance: reservedUser?.creditBalance ?? null
         })
     } catch (error) {
-        await userModel.updateOne(
-            { _id: req.userId },
-            { $inc: { creditBalance: 1 } }
-        )
+        if (req.userId) {
+            await userModel.updateOne(
+                { _id: req.userId },
+                { $inc: { creditBalance: 1 } }
+            )
+        }
         console.error('generateImage error:', error.response?.data || error)
         return res.status(502).json({
             success: false,

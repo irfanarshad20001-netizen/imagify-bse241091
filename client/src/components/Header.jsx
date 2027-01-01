@@ -1,17 +1,10 @@
-import { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AppContext } from '../context/AppContext'
 
 const Header = () => {
-    const { user, setShowLogin } = useContext(AppContext)
     const navigate = useNavigate()
 
     const onClickHandler = () => {
-        if (user) {
-            navigate('/result')
-        } else {
-            setShowLogin(true)
-        }
+        navigate('/result')
     }
 
     return (
