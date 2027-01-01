@@ -2,6 +2,7 @@
   "name": "imagify",
   "private": true,
   "scripts": {
+    "predev": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/predev.ps1",
     "dev": "concurrently --kill-others-on-fail --names backend,frontend \"npm --prefix server run server\" \"npm --prefix client run dev\""
   },
   "devDependencies": {
