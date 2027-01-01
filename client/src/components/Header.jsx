@@ -19,7 +19,7 @@ const Header = () => {
                 </div>
                 <div className='lg:pb-6'>
                     <p className='max-w-md text-lg leading-8 text-black/65'>
-                        Turn a sentence into a distinct visual. No canvas, no complicated controls — just your idea and a few seconds.
+                        Turn a sentence into a distinct visual. Free generation is available now; premium better-model access is coming later.
                     </p>
                     <button
                         onClick={onClickHandler}

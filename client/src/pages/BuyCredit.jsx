@@ -113,7 +113,7 @@ const BuyCredit = () => {
                 More ideas.<br /><em>More generations.</em>
             </h1>
             <p className='mt-8 max-w-2xl text-lg leading-8 text-black/60'>
-                Free creation is available without login. Paid credits are for users who want more generations and larger credit bundles.
+                Free creation is available without login. Paid credits give you more generations today and will unlock premium better-model access when it launches.
             </p>
 
             <div className='mt-16 grid gap-px overflow-hidden rounded-[2rem] border border-black/15 bg-black/15 lg:grid-cols-3'>

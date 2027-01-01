@@ -77,7 +77,7 @@ const Result = () => {
                         <h1 className='display-font mt-3 text-5xl leading-none sm:text-7xl'>Describe it.<br /><em className='text-[#ff5a2b]'>We render it.</em></h1>
                     </div>
                     <p className='max-w-sm text-sm leading-6 text-white/55'>
-                        Anonymous users can create for free. Logged-in users use credits for each generation.
+                        Anonymous users can create for free. Paid credits give more generations now and premium better-model access later.
                     </p>
                 </div>
                 <div className='relative mt-8'>
