@@ -23,6 +23,19 @@ const Result = () => {
         setErrorMessage('')
 
         try {
+            const health = await axios.get(
+                `${backendUrl}/api/health`,
+                { timeout: 3000 }
+            )
+
+            if (!health.data.success || !health.data.configReady) {
+                throw new Error(
+                    health.data.configReady === false
+                        ? 'Backend image provider is not configured.'
+                        : 'Backend health check failed.'
+                )
+            }
+
             const { data } = await axios.post(
                 `${backendUrl}/api/image/generate`,
                 { prompt: input.trim() },
@@ -44,7 +57,7 @@ const Result = () => {
             const message = error.response?.data?.message ||
                 (error.code === 'ERR_NETWORK'
                     ? 'Backend is not running. Start the backend on port 4000.'
-                    : 'Unable to connect to the server')
+                    : error.message || 'Unable to connect to the server')
             setErrorMessage(message)
             toast.error(message)
         } finally {
