@@ -15,8 +15,19 @@ app.use(cors())
 await connectDB()
 
 app.get('/', (req, res) => res.send('API Working'))
+app.get('/api/health', (req, res) => res.json({
+    success: true,
+    message: 'API is running'
+}))
 app.use('/api/user', userRouter)
 app.use('/api/image', imageRouter)
 app.use('/api/payment', paymentRouter)
 
-app.listen(PORT, () => console.log('Server running on port ' + PORT))
+const server = app.listen(PORT, () => {
+    console.log('Server running on port ' + PORT)
+})
+
+server.on('error', (error) => {
+    console.error('Server startup error:', error)
+    process.exit(1)
+})
