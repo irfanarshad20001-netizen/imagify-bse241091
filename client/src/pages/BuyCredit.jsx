@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { AppContext } from '../context/AppContext'
@@ -8,19 +8,19 @@ const plans = [
         id: 'Basic',
         price: 1000,
         credits: 100,
-        desc: 'Best for personal use.',
+        desc: 'For regular personal creation.',
     },
     {
         id: 'Advanced',
         price: 5000,
         credits: 500,
-        desc: 'Best for business use.',
+        desc: 'For frequent creators.',
     },
     {
         id: 'Business',
         price: 25000,
         credits: 5000,
-        desc: 'Best for enterprise use.',
+        desc: 'For high-volume projects.',
     },
 ]
 
@@ -35,6 +35,16 @@ const BuyCredit = () => {
     const [reference, setReference] = useState('')
     const [proofImage, setProofImage] = useState('')
     const [loading, setLoading] = useState(false)
+    const proofInputRef = useRef(null)
+
+    const resetPaymentForm = () => {
+        setReference('')
+        setProofImage('')
+        setSelectedPlan(null)
+        if (proofInputRef.current) {
+            proofInputRef.current.value = ''
+        }
+    }
 
     const handlePlanClick = (plan) => {
         if (!user) {
@@ -84,9 +94,7 @@ const BuyCredit = () => {
             )
 
             toast.success(data.message || 'Payment proof submitted')
-            setReference('')
-            setProofImage('')
-            setSelectedPlan(null)
+            resetPaymentForm()
         } catch (error) {
             toast.error(
                 error.response?.data?.message ||
@@ -98,22 +106,24 @@ const BuyCredit = () => {
     }
 
     return (
-        <div className='min-h-[80vh] text-center pt-14 mb-10'>
-            <button className='border border-gray-400 px-10 py-2 rounded-full mb-6'>
-                Our Plans
-            </button>
-            <h1 className='text-center text-3xl font-medium mb-6 sm:mb-10'>
-                Choose the plan
+        <div className='min-h-[80vh] px-5 py-20 sm:px-8 lg:px-12'>
+            <div className='mx-auto max-w-[1440px]'>
+            <p className='text-xs uppercase tracking-[0.22em] text-black/50'>Credits / Manual Nayapay payment</p>
+            <h1 className='display-font mt-5 max-w-5xl text-[clamp(4rem,8vw,8rem)] leading-[0.82]'>
+                More ideas.<br /><em>More generations.</em>
             </h1>
+            <p className='mt-8 max-w-2xl text-lg leading-8 text-black/60'>
+                Free creation is available without login. Paid credits are for users who want more generations and larger credit bundles.
+            </p>
 
-            <div className='flex flex-wrap justify-center gap-6 text-left'>
+            <div className='mt-16 grid gap-px overflow-hidden rounded-[2rem] border border-black/15 bg-black/15 lg:grid-cols-3'>
                 {plans.map((item, index) => (
                     <div
                         key={index}
-                        className='bg-white drop-shadow-sm border border-neutral-200 rounded-lg py-12 px-8 text-gray-600 hover:scale-105 transition-all duration-500 w-72'
+                        className='bg-[#f4f1e8] p-8'
                     >
-                        <div className='w-8 h-8 rounded bg-zinc-800 text-white flex items-center justify-center font-bold text-sm'>
-                            I
+                        <div className='grid h-10 w-10 place-items-center rounded-full bg-[#171712] text-sm font-bold text-white'>
+                            0{index + 1}
                         </div>
                         <p className='mt-3 mb-1 font-semibold'>{item.id}</p>
                         <p className='text-sm'>{item.desc}</p>
@@ -122,7 +132,7 @@ const BuyCredit = () => {
                         </p>
                         <button
                             onClick={() => handlePlanClick(item)}
-                            className='w-full bg-gray-800 text-white mt-8 text-sm rounded-md py-2.5 min-w-52 cursor-pointer'
+                            className='w-full rounded-full bg-[#171712] text-white mt-8 text-sm py-3 hover:bg-[#ff5a2b] hover:text-[#171712] transition-colors'
                         >
                             {user ? 'Purchase' : 'Get Started'}
                         </button>
@@ -133,20 +143,20 @@ const BuyCredit = () => {
             {selectedPlan && (
                 <form
                     onSubmit={submitPaymentProof}
-                    className='max-w-xl mx-auto mt-12 bg-white border border-neutral-200 rounded-lg p-6 text-left'
+                    className='max-w-3xl mx-auto mt-12 bg-[#171712] text-[#f4f1e8] rounded-[2rem] p-7 sm:p-10'
                 >
-                    <h2 className='text-xl font-semibold text-neutral-800'>
+                    <h2 className='text-xl font-semibold text-[#f4f1e8]'>
                         Pay for {selectedPlan.id} plan
                     </h2>
-                    <p className='mt-2 text-sm text-gray-600'>
+                    <p className='mt-2 text-sm text-white/55'>
                         Send Rs {selectedPlan.price.toLocaleString('en-PK')} to:
                     </p>
-                    <div className='mt-4 bg-neutral-100 rounded p-4 text-sm'>
+                    <div className='mt-4 rounded-2xl bg-white/[0.07] p-5 text-sm'>
                         <p><strong>Account title:</strong> Rayyan Khalil</p>
                         <p><strong>Nayapay ID:</strong> rayyan.837@nayapay</p>
                         <p><strong>IBAN:</strong> PK10NAYA1234503405492399</p>
                     </div>
-                    <p className='mt-4 text-sm text-gray-600'>
+                    <p className='mt-4 text-sm text-white/55'>
                         Use your email or username as the transfer reference, then upload the screenshot.
                     </p>
 
@@ -154,9 +164,10 @@ const BuyCredit = () => {
                         value={reference}
                         onChange={(event) => setReference(event.target.value)}
                         placeholder='Payment reference / transaction ID'
-                        className='w-full border border-gray-300 rounded px-4 py-2 mt-5 outline-none'
+                        className='w-full border border-white/20 bg-white/[0.06] rounded-xl px-4 py-3 mt-5 outline-none'
                     />
                     <input
+                        ref={proofInputRef}
                         type='file'
                         accept='image/*'
                         onChange={handleProofChange}
@@ -179,13 +190,24 @@ const BuyCredit = () => {
                     </button>
                     <button
                         type='button'
-                        onClick={() => setSelectedPlan(null)}
-                        className='w-full text-gray-600 mt-3 text-sm cursor-pointer'
+                        onClick={resetPaymentForm}
+                        className='w-full text-white/55 mt-3 text-sm cursor-pointer'
                     >
                         Cancel
                     </button>
                 </form>
             )}
+            <div className='mx-auto mt-12 max-w-3xl rounded-[2rem] border border-black/15 bg-[#70b4a8] p-7 sm:p-10'>
+                <p className='text-xs uppercase tracking-[0.22em] text-black/55'>International payment help</p>
+                <h2 className='display-font mt-4 text-4xl'>Paying from outside Pakistan?</h2>
+                <p className='mt-5 leading-7 text-black/65'>
+                    Nayapay is a Pakistan-local account. Use an international remittance or transfer service that can send PKR to a Nayapay ID or IBAN. Fees, exchange rates, and availability vary by provider.
+                </p>
+                <p className='mt-4 leading-7 text-black/65'>
+                    If your service cannot send PKR to Nayapay, use a Pakistan remittance/bank transfer service or ask for a different receiving account before sending money.
+                </p>
+            </div>
+            </div>
         </div>
     )
 }
