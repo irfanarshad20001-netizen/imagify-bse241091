@@ -8,3 +8,6 @@ server/.runtime/
 dist/
 .vercel
 .env*
+!.env.example
+!client/.env.example
+!server/.env.example
