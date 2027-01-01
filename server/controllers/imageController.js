@@ -54,7 +54,7 @@ const generateImage = async (req, res) => {
             )
             mimeType = 'image/png'
         } else {
-            const seed = Date.now()
+            const seed = Math.floor(Math.random() * 2147483647)
             const promptUrl = encodeURIComponent(prompt)
             const pollinationsKey = process.env.POLLINATIONS_API_KEY
             const pollinationsUrl = pollinationsKey
@@ -63,9 +63,10 @@ const generateImage = async (req, res) => {
             const pollinationsHeaders = pollinationsKey
                 ? { Authorization: `Bearer ${pollinationsKey}` }
                 : {}
+            const modelParameter = pollinationsKey ? '' : '&model=sana'
 
             response = await axios.get(
-                `${pollinationsUrl}/${promptUrl}?width=768&height=768&nologo=true&seed=${seed}&model=sana`,
+                `${pollinationsUrl}/${promptUrl}?width=768&height=768&nologo=true&seed=${seed}${modelParameter}`,
                 {
                     responseType: 'arraybuffer',
                     timeout: 120000,
