@@ -66,24 +66,30 @@ app.use('/api/user', userRouter)
 app.use('/api/image', imageRouter)
 app.use('/api/payment', paymentRouter)
 
-const server = app.listen(PORT, () => {
-    mkdirSync(runtimeDir, { recursive: true })
-    writeFileSync(pidFile, String(process.pid))
-    process.env.STARTUP_AT = new Date().toISOString()
-    console.log('Server running on port ' + PORT)
-})
+let server = null
 
-server.on('error', (error) => {
-    console.error('Server startup error:', error)
-    process.exit(1)
-})
-
-const shutdown = () => {
-    server.close(() => {
-        removePidFile()
-        process.exit(0)
+if (!process.env.VERCEL) {
+    server = app.listen(PORT, () => {
+        mkdirSync(runtimeDir, { recursive: true })
+        writeFileSync(pidFile, String(process.pid))
+        process.env.STARTUP_AT = new Date().toISOString()
+        console.log('Server running on port ' + PORT)
     })
+
+    server.on('error', (error) => {
+        console.error('Server startup error:', error)
+        process.exit(1)
+    })
+
+    const shutdown = () => {
+        server.close(() => {
+            removePidFile()
+            process.exit(0)
+        })
+    }
+
+    process.once('SIGTERM', shutdown)
+    process.once('SIGINT', shutdown)
 }
 
-process.once('SIGTERM', shutdown)
-process.once('SIGINT', shutdown)
+export default app
