@@ -9,7 +9,7 @@ This Worker uses Cloudflare Workers AI with the current
 2. Install Node.js.
 3. Run `npm install -g wrangler`.
 4. Run `npx wrangler login` and approve the Cloudflare login in your browser.
-5. Change `API_KEY` in `wrangler.jsonc` to a long random secret.
+5. Run `npx wrangler secret put API_KEY` and enter a long random secret.
 6. Run `npx wrangler deploy`.
 7. Copy the deployed `workers.dev` URL.
 

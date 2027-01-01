@@ -4,8 +4,5 @@
   "compatibility_date": "2026-12-31",
   "ai": {
     "binding": "AI"
-  },
-  "vars": {
-    "API_KEY": "replace_with_a_long_random_worker_secret"
   }
 }

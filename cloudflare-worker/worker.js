@@ -46,8 +46,7 @@ export default {
                 '@cf/black-forest-labs/flux-1-schnell',
                 {
                     prompt: prompt.trim(),
-                    steps: 4,
-                    seed: Math.floor(Math.random() * 2147483647)
+                    steps: 4
                 }
             )
 
@@ -68,6 +67,7 @@ export default {
                 }
             })
         } catch (error) {
+            console.error('Cloudflare image generation error:', error)
             return json({
                 error: 'Failed to generate image',
                 details: error.message
