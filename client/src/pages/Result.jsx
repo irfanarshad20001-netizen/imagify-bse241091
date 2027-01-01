@@ -8,6 +8,7 @@ const Result = () => {
     const [isImageLoaded, setIsImageLoaded] = useState(false)
     const [loading, setLoading] = useState(false)
     const [input, setInput] = useState('')
+    const [errorMessage, setErrorMessage] = useState('')
     const {
         backendUrl,
         token,
@@ -19,6 +20,7 @@ const Result = () => {
         if (!input.trim()) return
 
         setLoading(true)
+        setErrorMessage('')
 
         try {
             const { data } = await axios.post(
@@ -28,6 +30,7 @@ const Result = () => {
             )
 
             if (!data.success) {
+                setErrorMessage(data.message || 'Unable to generate image')
                 toast.error(data.message || 'Unable to generate image')
                 return
             }
@@ -38,10 +41,12 @@ const Result = () => {
                 setCredit(data.creditBalance)
             }
         } catch (error) {
-            toast.error(
-                error.response?.data?.message ||
-                'Unable to connect to the server'
-            )
+            const message = error.response?.data?.message ||
+                (error.code === 'ERR_NETWORK'
+                    ? 'Backend is not running. Start the backend on port 4000.'
+                    : 'Unable to connect to the server')
+            setErrorMessage(message)
+            toast.error(message)
         } finally {
             setLoading(false)
         }
@@ -67,6 +72,11 @@ const Result = () => {
                     />
                 </div>
                 <p className={!loading ? 'hidden' : 'mt-2 text-sm text-gray-600'}>Loading.....</p>
+                {errorMessage && (
+                    <p className='mt-2 text-sm text-red-600 text-center'>
+                        {errorMessage}
+                    </p>
+                )}
             </div>
 
             {!isImageLoaded && (
