@@ -35,11 +35,13 @@ const BuyCredit = () => {
     const [reference, setReference] = useState('')
     const [proofImage, setProofImage] = useState('')
     const [loading, setLoading] = useState(false)
+    const [proofFileName, setProofFileName] = useState('')
     const proofInputRef = useRef(null)
 
     const resetPaymentForm = () => {
         setReference('')
         setProofImage('')
+        setProofFileName('')
         setSelectedPlan(null)
         if (proofInputRef.current) {
             proofInputRef.current.value = ''
@@ -63,6 +65,7 @@ const BuyCredit = () => {
             event.target.value = ''
             return
         }
+        setProofFileName(file.name)
 
         const reader = new FileReader()
         reader.onload = () => setProofImage(String(reader.result))
@@ -181,8 +184,21 @@ const BuyCredit = () => {
                         type='file'
                         accept='image/*'
                         onChange={handleProofChange}
-                        className='w-full mt-4 text-sm'
+                        className='hidden'
                     />
+                    <button
+                        type='button'
+                        onClick={() => proofInputRef.current?.click()}
+                        className='mt-5 w-full rounded-2xl border border-dashed border-[#ff5a2b] bg-[#ff5a2b]/10 px-5 py-5 text-left text-sm text-[#f4f1e8] hover:bg-[#ff5a2b]/20'
+                    >
+                        <span className='block text-xs uppercase tracking-[0.2em] text-[#ff9b7d]'>Payment proof screenshot</span>
+                        <span className='mt-2 block font-medium'>
+                            {proofFileName || 'Choose image file'}
+                        </span>
+                        <span className='mt-1 block text-xs text-white/45'>
+                            JPG, PNG or other image format · maximum 5 MB
+                        </span>
+                    </button>
                     {proofImage && (
                         <img
                             src={proofImage}

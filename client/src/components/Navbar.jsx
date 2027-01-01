@@ -1,6 +1,7 @@
 import { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import BrandMark from './BrandMark'
 
 const Navbar = () => {
     const { user, setShowLogin, credit, logout } = useContext(AppContext)
@@ -9,9 +10,8 @@ const Navbar = () => {
     return (
         <nav className='sticky top-0 z-40 border-b border-black/10 bg-[#f4f1e8]/90 backdrop-blur-xl'>
             <div className='mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12'>
-            <Link to='/' className='flex items-center gap-3'>
-                <span className='grid h-9 w-9 place-items-center rounded-full bg-[#171712] text-sm font-semibold text-[#f4f1e8]'>I</span>
-                <span className='display-font text-2xl font-semibold'>imagify</span>
+            <Link to='/' className='flex items-center gap-3' aria-label='Imagify home'>
+                <BrandMark />
             </Link>
 
             <div>
