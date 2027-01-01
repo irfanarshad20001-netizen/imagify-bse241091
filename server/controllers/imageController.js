@@ -2,6 +2,43 @@ import axios from 'axios'
 import FormData from 'form-data'
 import userModel from '../models/userModel.js'
 
+const disallowedPromptPatterns = [
+    /\bsex\b/i,
+    /\bnude\b/i,
+    /\bnaked\b/i,
+    /\bporn\b/i,
+    /\bxxx\b/i,
+    /\bexplicit sexual\b/i,
+    /\bsexual intercourse\b/i,
+    /\bchild porn\b/i,
+    /\bminor nude\b/i
+]
+
+const isDisallowedPrompt = (prompt) =>
+    disallowedPromptPatterns.some((pattern) => pattern.test(prompt))
+
+const parseWorkerError = (error) => {
+    const data = error.response?.data
+
+    if (Buffer.isBuffer(data)) {
+        try {
+            return JSON.parse(data.toString('utf8'))
+        } catch {
+            return null
+        }
+    }
+
+    if (typeof data === 'string') {
+        try {
+            return JSON.parse(data)
+        } catch {
+            return null
+        }
+    }
+
+    return data || null
+}
+
 const generateImage = async (req, res) => {
     const prompt = req.body.prompt?.trim()
 
@@ -9,6 +46,13 @@ const generateImage = async (req, res) => {
         return res.status(400).json({
             success: false,
             message: 'A prompt is required'
+        })
+    }
+
+    if (isDisallowedPrompt(prompt)) {
+        return res.status(400).json({
+            success: false,
+            message: 'This prompt is not allowed. Please use a safe, appropriate description.'
         })
     }
 
@@ -113,7 +157,21 @@ const generateImage = async (req, res) => {
                 { $inc: { creditBalance: 1 } }
             )
         }
-        console.error('generateImage error:', error.response?.data || error)
+        const workerError = parseWorkerError(error)
+        const workerMessage = workerError?.details ||
+            workerError?.error ||
+            error.message ||
+            ''
+        const policyViolation = /policy|safety|blocked|unsafe|sexual|explicit|nsfw|nude|naked/i.test(
+            workerMessage
+        )
+        console.error('generateImage error:', workerError || error)
+        if (policyViolation) {
+            return res.status(400).json({
+                success: false,
+                message: 'This prompt is not allowed. Please use a safe, appropriate description.'
+            })
+        }
         return res.status(502).json({
             success: false,
             message: 'Unable to generate image'

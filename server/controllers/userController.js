@@ -53,7 +53,8 @@ const registerUser = async (req, res) => {
             user: {
                 name: user.name,
                 email: user.email,
-                creditBalance: user.creditBalance
+                creditBalance: user.creditBalance,
+                role: user.role
             }
         })
     } catch (error) {
@@ -102,7 +103,8 @@ const loginUser = async (req, res) => {
             user: {
                 name: user.name,
                 email: user.email,
-                creditBalance: user.creditBalance
+                creditBalance: user.creditBalance,
+                role: user.role
             }
         })
     } catch (error) {
@@ -117,7 +119,7 @@ const loginUser = async (req, res) => {
 const getUserCredits = async (req, res) => {
     try {
         const user = await userModel.findById(req.userId).select(
-            'name email creditBalance'
+            'name email creditBalance role'
         )
 
         if (!user) {
@@ -132,7 +134,8 @@ const getUserCredits = async (req, res) => {
             user: {
                 name: user.name,
                 email: user.email,
-                creditBalance: user.creditBalance
+                creditBalance: user.creditBalance,
+                role: user.role
             }
         })
     } catch (error) {

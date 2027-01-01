@@ -15,6 +15,13 @@ const json = (data, status = 200) => new Response(
     }
 )
 
+const isPolicyViolation = (error) => {
+    const message = String(error?.message || error || '')
+    return /policy|safety|blocked|unsafe|sexual|explicit|nsfw|nude|naked/i.test(
+        message
+    )
+}
+
 export default {
     async fetch(request, env) {
         if (request.method === 'OPTIONS') {
@@ -68,6 +75,12 @@ export default {
             })
         } catch (error) {
             console.error('Cloudflare image generation error:', error)
+            if (isPolicyViolation(error)) {
+                return json({
+                    error: 'This prompt is not allowed. Please use a safe, appropriate description.',
+                    code: 'content_policy'
+                }, 400)
+            }
             return json({
                 error: 'Failed to generate image',
                 details: error.message

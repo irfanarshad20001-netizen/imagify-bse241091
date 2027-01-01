@@ -1,26 +1,6 @@
 import paymentModel from '../models/paymentModel.js'
 import userModel from '../models/userModel.js'
 
-const hasAdminSecret = (req, res) => {
-    if (!process.env.ADMIN_SECRET) {
-        res.status(500).json({
-            success: false,
-            message: 'ADMIN_SECRET is missing from server/.env'
-        })
-        return false
-    }
-
-    if (req.headers['x-admin-secret'] !== process.env.ADMIN_SECRET) {
-        res.status(401).json({
-            success: false,
-            message: 'Invalid admin secret'
-        })
-        return false
-    }
-
-    return true
-}
-
 const createPaymentProof = async (req, res) => {
     try {
         const {
@@ -66,8 +46,6 @@ const createPaymentProof = async (req, res) => {
 }
 
 const getPendingPayments = async (req, res) => {
-    if (!hasAdminSecret(req, res)) return
-
     try {
         const payments = await paymentModel.find({ status: 'pending' })
             .populate('user', 'name email')
@@ -87,8 +65,6 @@ const getPendingPayments = async (req, res) => {
 }
 
 const approvePayment = async (req, res) => {
-    if (!hasAdminSecret(req, res)) return
-
     try {
         const payment = await paymentModel.findOneAndUpdate(
             { _id: req.params.id, status: 'pending' },
@@ -141,8 +117,6 @@ const approvePayment = async (req, res) => {
 }
 
 const rejectPayment = async (req, res) => {
-    if (!hasAdminSecret(req, res)) return
-
     try {
         const payment = await paymentModel.findOneAndUpdate(
             { _id: req.params.id, status: 'pending' },

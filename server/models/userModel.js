@@ -20,6 +20,11 @@ const userSchema = new mongoose.Schema({
     creditBalance: {
         type: Number,
         default: 5
+    },
+    role: {
+        type: String,
+        enum: ['user', 'admin'],
+        default: 'user'
     }
 }, {
     timestamps: true
