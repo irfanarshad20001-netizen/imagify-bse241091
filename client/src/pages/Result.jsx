@@ -8,7 +8,6 @@ const Result = () => {
     const [isImageLoaded, setIsImageLoaded] = useState(false)
     const [loading, setLoading] = useState(false)
     const [input, setInput] = useState('')
-    const [errorMessage, setErrorMessage] = useState('')
     const {
         backendUrl,
         token,
@@ -20,7 +19,6 @@ const Result = () => {
         if (!input.trim()) return
 
         setLoading(true)
-        setErrorMessage('')
 
         try {
             const health = await axios.get(
@@ -43,7 +41,6 @@ const Result = () => {
             )
 
             if (!data.success) {
-                setErrorMessage(data.message || 'Unable to generate image')
                 toast.error(data.message || 'Unable to generate image')
                 return
             }
@@ -58,7 +55,6 @@ const Result = () => {
                 (error.code === 'ERR_NETWORK'
                     ? 'Backend is not running. Start the backend on port 4000.'
                     : error.message || 'Unable to connect to the server')
-            setErrorMessage(message)
             toast.error(message)
         } finally {
             setLoading(false)
@@ -82,7 +78,11 @@ const Result = () => {
                 </div>
                 <div className='relative mt-8'>
                     {image ? (
-                        <img src={image} alt='Generated result' className='mx-auto max-h-[72vh] w-full max-w-5xl rounded-[2rem] object-contain' />
+                        <div className='mx-auto max-w-5xl rounded-[2.5rem] bg-[#e9e3d8] p-5 shadow-[0_30px_80px_rgba(0,0,0,.35)] sm:p-8'>
+                            <div className='overflow-hidden rounded-[1.75rem] bg-[#171712]'>
+                                <img src={image} alt='Generated result' className='mx-auto max-h-[68vh] w-auto max-w-full rounded-[1.75rem] object-contain' />
+                            </div>
+                        </div>
                     ) : (
                         <div className='grid-lines mx-auto grid min-h-[55vh] max-w-5xl place-items-center rounded-[2rem] border border-white/15 bg-white/[0.03] text-center'>
                             <div>
@@ -94,11 +94,6 @@ const Result = () => {
                         </div>
                     )}
                 </div>
-                {errorMessage && (
-                    <p className='mt-4 text-center text-sm text-[#ff9b7d]'>
-                        {errorMessage}
-                    </p>
-                )}
                 {!isImageLoaded && (
                 <div className='mx-auto mt-6 flex max-w-4xl flex-col gap-3 rounded-[1.5rem] border border-white/15 bg-white/[0.06] p-3 sm:flex-row'>
                     <input

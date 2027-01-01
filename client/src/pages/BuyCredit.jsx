@@ -156,7 +156,17 @@ const BuyCredit = () => {
                         <p><strong>Nayapay ID:</strong> rayyan.837@nayapay</p>
                         <p><strong>IBAN:</strong> PK10NAYA1234503405492399</p>
                     </div>
-                    <p className='mt-4 text-sm text-white/55'>
+                    <div className='mt-5 rounded-2xl border border-black/15 bg-[#70b4a8] p-5 text-[#171712]'>
+                        <p className='text-xs uppercase tracking-[0.22em] text-black/55'>International payment help</p>
+                        <h3 className='display-font mt-3 text-3xl'>Paying from outside Pakistan?</h3>
+                        <p className='mt-3 leading-7 text-black/65'>
+                            Nayapay is a Pakistan-local account. Use an international remittance or transfer service that can send PKR to a Nayapay ID or IBAN. Fees, exchange rates, and availability vary by provider.
+                        </p>
+                        <p className='mt-3 leading-7 text-black/65'>
+                            If your service cannot send PKR to Nayapay, use a Pakistan remittance/bank transfer service or ask for a different receiving account before sending money.
+                        </p>
+                    </div>
+                    <p className='mt-5 text-sm text-white/55'>
                         Use your email or username as the transfer reference, then upload the screenshot.
                     </p>
 
@@ -197,16 +207,6 @@ const BuyCredit = () => {
                     </button>
                 </form>
             )}
-            <div className='mx-auto mt-12 max-w-3xl rounded-[2rem] border border-black/15 bg-[#70b4a8] p-7 sm:p-10'>
-                <p className='text-xs uppercase tracking-[0.22em] text-black/55'>International payment help</p>
-                <h2 className='display-font mt-4 text-4xl'>Paying from outside Pakistan?</h2>
-                <p className='mt-5 leading-7 text-black/65'>
-                    Nayapay is a Pakistan-local account. Use an international remittance or transfer service that can send PKR to a Nayapay ID or IBAN. Fees, exchange rates, and availability vary by provider.
-                </p>
-                <p className='mt-4 leading-7 text-black/65'>
-                    If your service cannot send PKR to Nayapay, use a Pakistan remittance/bank transfer service or ask for a different receiving account before sending money.
-                </p>
-            </div>
             </div>
         </div>
     )

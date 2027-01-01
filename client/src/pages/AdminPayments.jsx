@@ -4,13 +4,13 @@ import { toast } from 'react-toastify'
 import { AppContext } from '../context/AppContext'
 
 const AdminPayments = () => {
-    const { backendUrl } = useContext(AppContext)
+    const { backendUrl, user, token } = useContext(AppContext)
     const [adminSecret, setAdminSecret] = useState('')
     const [payments, setPayments] = useState([])
     const [loading, setLoading] = useState(false)
 
     const loadPayments = async () => {
-        if (!adminSecret) {
+        if (!adminSecret && user?.role !== 'admin') {
             toast.error('Enter the admin secret')
             return
         }
@@ -20,7 +20,11 @@ const AdminPayments = () => {
         try {
             const { data } = await axios.get(
                 `${backendUrl}/api/payment/pending`,
-                { headers: { 'x-admin-secret': adminSecret } }
+                {
+                    headers: user?.role === 'admin'
+                        ? { token }
+                        : { 'x-admin-secret': adminSecret }
+                }
             )
             setPayments(data.payments)
         } catch (error) {
@@ -38,7 +42,11 @@ const AdminPayments = () => {
             const { data } = await axios.post(
                 `${backendUrl}/api/payment/${action}/${paymentId}`,
                 {},
-                { headers: { 'x-admin-secret': adminSecret } }
+                {
+                    headers: user?.role === 'admin'
+                        ? { token }
+                        : { 'x-admin-secret': adminSecret }
+                }
             )
             toast.success(data.message)
             await loadPayments()
@@ -53,6 +61,7 @@ const AdminPayments = () => {
     return (
         <div className='min-h-[80vh] py-12'>
             <h1 className='text-3xl font-medium text-center'>Payment proofs</h1>
+            {user?.role !== 'admin' && (
             <div className='max-w-xl mx-auto flex gap-2 mt-8'>
                 <input
                     type='password'
@@ -69,6 +78,19 @@ const AdminPayments = () => {
                     {loading ? 'Loading...' : 'Load'}
                 </button>
             </div>
+            )}
+            {user?.role === 'admin' && (
+                <div className='text-center mt-8'>
+                    <p className='text-green-700'>Admin access: {user.name}</p>
+                    <button
+                        onClick={loadPayments}
+                        disabled={loading}
+                        className='bg-gray-800 text-white px-6 py-2 rounded mt-4 cursor-pointer'
+                    >
+                        {loading ? 'Loading...' : 'Load pending payments'}
+                    </button>
+                </div>
+            )}
 
             <div className='max-w-5xl mx-auto mt-10 grid gap-6'>
                 {payments.map((payment) => (
