@@ -101,18 +101,17 @@ const Login = () => {
                         onChange={(e) => setPassword(e.target.value)}
                         value={password}
                         type='password'
+                        minLength={state === 'Sign Up' ? 8 : undefined}
                         className='outline-none text-sm flex-1'
                         placeholder='Password'
                         required
                     />
                 </div>
 
-                <p className='text-sm text-blue-600 my-4 cursor-pointer'>Forgot password?</p>
-
                 <button
                     type='submit'
                     disabled={loading}
-                    className='bg-blue-600 w-full text-white py-2 rounded-full cursor-pointer'
+                    className='bg-[#171712] w-full text-white py-3 rounded-full cursor-pointer hover:bg-[#ff5a2b] hover:text-[#171712]'
                 >
                     {loading
                         ? 'Please wait...'
