@@ -8,18 +8,19 @@ const GenerateBtn = () => {
     }
 
     return (
-        <div className='pb-16 text-center'>
-            <h1 className='text-2xl md:text-3xl lg:text-4xl mt-4 font-semibold text-neutral-800 py-6 md:py-16'>
-                See the magic. Try now
-            </h1>
-
-            <button
-                onClick={onClickHandler}
-                className='inline-flex items-center gap-2 px-12 py-3 rounded-full bg-black text-white m-auto hover:scale-105 transition-all duration-500 cursor-pointer'
-            >
-                Generate Images
-            </button>
-        </div>
+        <section className='bg-[#ff5a2b] px-5 py-20 text-[#171712] sm:px-8 lg:px-12'>
+            <div className='mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 lg:flex-row lg:items-end'>
+                <h2 className='display-font max-w-5xl text-[clamp(4rem,9vw,8.5rem)] leading-[0.82]'>
+                    Your idea is<br />the only <em>brief.</em>
+                </h2>
+                <button
+                    onClick={onClickHandler}
+                    className='rounded-full bg-[#171712] px-8 py-4 text-sm text-white hover:bg-[#f4f1e8] hover:text-[#171712] transition-colors'
+                >
+                    Create now ↗
+                </button>
+            </div>
+        </section>
     )
 }
 

@@ -68,69 +68,77 @@ const Result = () => {
     return (
         <form
             onSubmit={onSubmitHandler}
-            className='flex flex-col min-h-[90vh] justify-center items-center'
+            className='min-h-[calc(100vh-73px)] bg-[#171712] px-5 py-10 text-[#f4f1e8] sm:px-8 lg:px-12'
         >
-            <div>
-                <div className='relative'>
+            <div className='mx-auto max-w-[1440px]'>
+                <div className='flex flex-col gap-3 border-b border-white/15 pb-6 sm:flex-row sm:items-end sm:justify-between'>
+                    <div>
+                        <p className='text-xs uppercase tracking-[0.22em] text-white/45'>Imagify studio / live</p>
+                        <h1 className='display-font mt-3 text-5xl leading-none sm:text-7xl'>Describe it.<br /><em className='text-[#ff5a2b]'>We render it.</em></h1>
+                    </div>
+                    <p className='max-w-sm text-sm leading-6 text-white/55'>
+                        Anonymous users can create for free. Logged-in users use credits for each generation.
+                    </p>
+                </div>
+                <div className='relative mt-8'>
                     {image ? (
-                        <img src={image} alt='Generated result' className='max-w-sm rounded' />
+                        <img src={image} alt='Generated result' className='mx-auto max-h-[72vh] w-full max-w-5xl rounded-[2rem] object-contain' />
                     ) : (
-                        <div className='w-80 sm:w-96 h-72 rounded bg-gradient-to-br from-teal-100 to-orange-100 border border-neutral-300 flex items-center justify-center text-neutral-500 text-sm'>
-                            {loading ? 'Generating image...' : 'Your generated image will appear here'}
+                        <div className='grid-lines mx-auto grid min-h-[55vh] max-w-5xl place-items-center rounded-[2rem] border border-white/15 bg-white/[0.03] text-center'>
+                            <div>
+                                <p className='text-7xl text-[#ff5a2b]'>✦</p>
+                                <p className='mt-5 text-xs uppercase tracking-[0.22em] text-white/45'>
+                                    {loading ? 'Rendering your idea...' : 'Your image canvas is ready'}
+                                </p>
+                            </div>
                         </div>
                     )}
-                    <span
-                        className={`absolute bottom-0 left-0 h-1 bg-blue-500 ${loading ? 'w-full transition-all duration-[10s]' : 'w-0'
-                            }`}
-                    />
                 </div>
-                <p className={!loading ? 'hidden' : 'mt-2 text-sm text-gray-600'}>Loading.....</p>
                 {errorMessage && (
-                    <p className='mt-2 text-sm text-red-600 text-center'>
+                    <p className='mt-4 text-center text-sm text-[#ff9b7d]'>
                         {errorMessage}
                     </p>
                 )}
-            </div>
-
-            {!isImageLoaded && (
-                <div className='flex w-full max-w-xl bg-neutral-500 text-white text-sm p-0.5 mt-10 rounded-full'>
+                {!isImageLoaded && (
+                <div className='mx-auto mt-6 flex max-w-4xl flex-col gap-3 rounded-[1.5rem] border border-white/15 bg-white/[0.06] p-3 sm:flex-row'>
                     <input
                         onChange={(e) => setInput(e.target.value)}
                         value={input}
                         type='text'
                         placeholder='Describe what you want to generate'
-                        className='flex-1 bg-transparent outline-none ml-8 max-sm:w-20 placeholder-gray-200'
+                        className='min-h-14 flex-1 bg-transparent px-4 text-base text-white outline-none placeholder:text-white/35'
                     />
                     <button
                         type='submit'
                         disabled={loading}
-                        className='bg-zinc-900 px-10 sm:px-16 py-3 rounded-full cursor-pointer'
+                        className='rounded-[1rem] bg-[#ff5a2b] px-8 py-4 text-sm font-medium text-[#171712] disabled:opacity-50'
                     >
                         {loading ? 'Generating...' : 'Generate'}
                     </button>
                 </div>
-            )}
+                )}
 
-            {isImageLoaded && (
-                <div className='flex gap-2 flex-wrap justify-center text-white text-sm p-0.5 mt-10 rounded-full'>
+                {isImageLoaded && (
+                <div className='mt-6 flex flex-wrap justify-center gap-3 text-sm'>
                     <p
                         onClick={() => {
                             setIsImageLoaded(false)
                             setImage('')
                         }}
-                        className='bg-transparent border border-zinc-900 text-black px-8 py-3 rounded-full cursor-pointer'
+                        className='rounded-full border border-white/30 px-7 py-3 hover:bg-white hover:text-[#171712]'
                     >
                         Generate Another
                     </p>
                     <a
                         href={image || '#'}
                         download
-                        className='bg-zinc-900 px-10 py-3 rounded-full cursor-pointer'
+                        className='rounded-full bg-[#ff5a2b] px-7 py-3 text-[#171712]'
                     >
                         Download
                     </a>
                 </div>
-            )}
+                )}
+            </div>
         </form>
     )
 }

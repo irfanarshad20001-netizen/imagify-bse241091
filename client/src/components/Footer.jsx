@@ -1,24 +1,14 @@
 const Footer = () => {
     return (
-        <div className='flex items-center justify-between gap-4 py-3 mt-20'>
-            <span className='text-2xl font-bold text-stone-800'>imagify</span>
-
-            <p className='flex-1 border-l border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>
-                Copyright @Imagify | All rights reserved.
-            </p>
-
-            <div className='flex gap-2.5 text-sm text-gray-600'>
-                <span className='px-2 py-1 border border-gray-300 rounded-full cursor-pointer hover:bg-gray-100'>
-                    FB
-                </span>
-                <span className='px-2 py-1 border border-gray-300 rounded-full cursor-pointer hover:bg-gray-100'>
-                    X
-                </span>
-                <span className='px-2 py-1 border border-gray-300 rounded-full cursor-pointer hover:bg-gray-100'>
-                    IG
-                </span>
+        <footer className='bg-[#171712] px-5 py-10 text-[#f4f1e8] sm:px-8 lg:px-12'>
+            <div className='mx-auto flex max-w-[1440px] flex-col gap-8 sm:flex-row sm:items-end sm:justify-between'>
+                <div>
+                    <p className='display-font text-5xl'>imagify</p>
+                    <p className='mt-3 text-sm text-white/45'>Your idea, rendered.</p>
+                </div>
+                <p className='text-xs uppercase tracking-[0.18em] text-white/45'>© 2027 Imagify / All rights reserved</p>
             </div>
-        </div>
+        </footer>
     )
 }
 

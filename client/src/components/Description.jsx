@@ -1,26 +1,27 @@
 const Description = () => {
     return (
-        <div className='flex flex-col items-center justify-center my-24 p-6 md:px-28'>
-            <h1 className='text-3xl sm:text-4xl font-semibold mb-2'>Create AI Images</h1>
-            <p className='text-gray-500 mb-8'>Turn your imagination into visuals</p>
-
-            <div className='flex flex-col gap-5 md:gap-14 md:flex-row items-center'>
-                <div className='w-80 xl:w-96 h-64 rounded-lg bg-gradient-to-br from-teal-100 to-orange-100 border border-neutral-200 flex items-center justify-center text-neutral-500 text-sm shrink-0'>
-                    Sample AI Image Preview
-                </div>
+        <section className='border-b border-black/10 px-5 py-24 sm:px-8 lg:px-12'>
+            <div className='mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[.7fr_1.3fr]'>
                 <div>
-                    <h2 className='text-3xl font-medium max-w-lg mb-4'>
-                        Introducing the AI-Powered Text to Image Generator
+                    <p className='text-xs uppercase tracking-[0.22em] text-black/50'>01 / The studio</p>
+                    <h2 className='display-font mt-5 text-5xl leading-[0.9] sm:text-7xl'>
+                        From words<br />to <em>worlds.</em>
                     </h2>
-                    <p className='text-gray-600 mb-4'>
-                        Easily bring your ideas to life with our free AI image generator. Whether you need stunning visuals or unique imagery, our tool transforms your text into eye-catching images with just a few clicks. Imagine it, describe it, and watch it come to life instantly.
-                    </p>
-                    <p className='text-gray-600'>
-                        Simply type in a text prompt, and our cutting-edge AI will generate high-quality images in seconds. From product visuals to character designs and portraits, even concepts that don&apos;t yet exist can be visualized effortlessly. Powered by advanced AI technology, the creative possibilities are limitless.
-                    </p>
+                </div>
+                <div className='grid gap-5 sm:grid-cols-2'>
+                    <div className='min-h-72 rounded-[2rem] bg-[#171712] p-8 text-[#f4f1e8]'>
+                        <p className='text-xs uppercase tracking-[0.2em] text-white/45'>Prompt</p>
+                        <p className='display-font mt-10 text-4xl leading-tight'>A quiet city floating above the clouds at sunrise.</p>
+                    </div>
+                    <div className='grid min-h-72 place-items-center rounded-[2rem] bg-[#70b4a8] p-8 text-center'>
+                        <div>
+                            <p className='text-7xl'>✦</p>
+                            <p className='mt-4 text-sm uppercase tracking-[0.18em]'>Your visual appears here</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 
