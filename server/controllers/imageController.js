@@ -57,6 +57,26 @@ const generateImage = async (req, res) => {
                 }
             )
             mimeType = 'image/png'
+        } else if (process.env.IMAGE_PROVIDER === 'cloudflare') {
+            const workerUrl = process.env.CLOUDFLARE_WORKER_URL
+            const workerKey = process.env.CLOUDFLARE_WORKER_API_KEY
+
+            if (!workerUrl || !workerKey) {
+                throw new Error('Cloudflare Worker URL or API key missing')
+            }
+
+            response = await axios.post(
+                workerUrl,
+                { prompt },
+                {
+                    headers: {
+                        Authorization: `Bearer ${workerKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    responseType: 'arraybuffer',
+                    timeout: 180000
+                }
+            )
         } else {
             const seed = Math.floor(Math.random() * 2147483647)
             const promptUrl = encodeURIComponent(prompt)
